@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101d2b">
+  <title>{% if resource %}Edit resource{% else %}Add resource{% endif %} | Devlotics</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f5f7f8;color:#142333;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}.top{background:#101d2b;color:white}.nav{max-width:1050px;margin:auto;min-height:70px;padding:12px 24px;display:flex;justify-content:space-between;align-items:center}.brand{letter-spacing:.15em;font-weight:900;text-decoration:none;color:#fff}.brand span{color:#d5a94f}.nav a:last-child{color:#dce5eb;text-decoration:none}.wrap{max-width:760px;margin:auto;padding:50px 24px}.eyebrow{color:#258779;text-transform:uppercase;letter-spacing:.15em;font-size:.75rem;font-weight:850}h1{font-size:clamp(2rem,5vw,2.8rem);letter-spacing:-.04em;margin:8px 0}.sub{color:#637181;margin:0 0 24px}.formcard{background:white;border:1px solid #e2e8ec;border-radius:12px;padding:28px}.field{margin-bottom:20px}.field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:7px}.field input[type=text],.field input[type=file],.field textarea{display:block;width:100%;border:1px solid #cbd6dc;border-radius:8px;padding:11px 12px;font:inherit;background:#fff}.field textarea{resize:vertical}.field input:focus,.field textarea:focus{outline:3px solid #4ca69a44;border-color:#258779}.hint{color:#6a7883;font-size:.82rem;margin-top:6px}.check{display:flex;align-items:center;gap:9px}.check input{width:17px;height:17px}.error{color:#a34232;font-size:.85rem;margin-top:5px}.errorbox{background:#fff2ee;color:#913e2e;padding:12px;border-radius:8px;margin-bottom:16px}.buttons{display:flex;gap:12px;margin-top:26px}.button{display:inline-block;border:0;border-radius:8px;padding:11px 16px;background:#1e5b78;color:white;text-decoration:none;font:inherit;font-weight:800;cursor:pointer}.cancel{background:#edf1f3;color:#263b4a}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="nav"><a class="brand" href="/">DEV<span>LOTICS</span></a><a href="{% url 'resource_dashboard' %}">← Back to resources</a></div></header>
+  <main class="wrap"><div class="eyebrow">Admin workspace</div><h1>{% if resource %}Edit resource{% else %}Add a resource{% endif %}</h1><p class="sub">Upload PDF, DOC, or DOCX files up to 25 MB.</p>
+    <form class="formcard" method="post" enctype="multipart/form-data">{% csrf_token %}
+      {% if form.non_field_errors %}<div class="errorbox">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="field"><label for="id_title">Title</label>{{ form.title }}{% for error in form.title.errors %}<div class="error">{{ error }}</div>{% endfor %}</div>
+      <div class="field"><label for="id_description">Description</label>{{ form.description }}{% for error in form.description.errors %}<div class="error">{{ error }}</div>{% endfor %}</div>
+      <div class="field"><label for="id_file">Document</label>{{ form.file }}<div class="hint">{% if resource %}Current file: {{ resource.file.name }}. Choose another file to replace it.{% else %}Choose a PDF, DOC, or DOCX file.{% endif %}</div>{% for error in form.file.errors %}<div class="error">{{ error }}</div>{% endfor %}</div>
+      <div class="field check">{{ form.is_published }}<label for="id_is_published">Publish in public resource library</label></div>
+      <div class="buttons"><button class="button" type="submit">Save resource</button><a class="button cancel" href="{% url 'resource_dashboard' %}">Cancel</a></div>
+    </form>
+  </main>
+</body>
+</html>
