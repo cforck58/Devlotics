@@ -15,13 +15,13 @@ def resource_list(request):
 
 def resource_login(request):
     if request.user.is_authenticated and request.user.is_staff:
-        return redirect("resource_dashboard")
+        return redirect("ck_dashboard")
     form = AuthenticationForm(request, data=request.POST or None)
     if request.method == "POST" and form.is_valid():
         user = form.get_user()
         if user.is_staff:
             login(request, user)
-            return redirect("resource_dashboard")
+            return redirect("ck_dashboard")
         form.add_error(None, "This account does not have access to resource management.")
     return render(request, "resources/login.html", {"form": form})
 
@@ -29,16 +29,16 @@ def resource_login(request):
 @require_POST
 def resource_logout(request):
     logout(request)
-    return redirect("resource_login")
+    return redirect("ck_login")
 
 
-@staff_member_required(login_url="resource_login")
+@staff_member_required(login_url="ck_login")
 def resource_dashboard(request):
     resources = Resource.objects.all()
     return render(request, "resources/dashboard.html", {"resources": resources})
 
 
-@staff_member_required(login_url="resource_login")
+@staff_member_required(login_url="ck_login")
 def resource_edit(request, pk=None):
     resource = get_object_or_404(Resource, pk=pk) if pk else None
     form = ResourceForm(request.POST or None, request.FILES or None, instance=resource)
@@ -48,11 +48,11 @@ def resource_edit(request, pk=None):
         if old_file_name and old_file_name != saved.file.name:
             saved.file.storage.delete(old_file_name)
         messages.success(request, f'“{saved.title}” was saved.')
-        return redirect("resource_dashboard")
+        return redirect("ck_dashboard")
     return render(request, "resources/edit.html", {"form": form, "resource": resource})
 
 
-@staff_member_required(login_url="resource_login")
+@staff_member_required(login_url="ck_login")
 @require_POST
 def resource_delete(request, pk):
     resource = get_object_or_404(Resource, pk=pk)
@@ -60,4 +60,4 @@ def resource_delete(request, pk):
     resource.file.delete(save=False)
     resource.delete()
     messages.success(request, f'“{title}” was deleted.')
-    return redirect("resource_dashboard")
+    return redirect("ck_dashboard")

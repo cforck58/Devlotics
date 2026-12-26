@@ -9,13 +9,13 @@
   </style>
 </head>
 <body>
-  <header class="top"><div class="nav"><a class="brand" href="/">DEV<span>LOTICS</span></a><div class="navright"><a href="/resources/">View public library</a><span class="who">{{ request.user.username }}</span><form method="post" action="{% url 'resource_logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form></div></div></header>
+  <header class="top"><div class="nav"><a class="brand" href="/">DEV<span>LOTICS</span></a><div class="navright"><a href="/resources/">View public library</a><span class="who">{{ request.user.username }}</span><form method="post" action="{% url 'ck_logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form></div></div></header>
   <main class="wrap">
-    <div class="head"><div><div class="eyebrow">Admin workspace</div><h1>Resources</h1><p class="sub">Add and manage documents shown in the public library.</p></div><a class="button" href="{% url 'resource_add' %}">＋ Add resource</a></div>
+    <div class="head"><div><div class="eyebrow">Admin workspace</div><h1>Resources</h1><p class="sub">Add and manage documents shown in the public library.</p></div><a class="button" href="{% url 'ck_add' %}">＋ Add resource</a></div>
     {% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}
     <section class="panel">
       {% if resources %}<div class="tablewrap"><table><thead><tr><th>Resource</th><th>File</th><th>Status</th><th>Added</th><th>Actions</th></tr></thead><tbody>
-        {% for resource in resources %}<tr><td><div class="title">{{ resource.title }}</div>{% if resource.description %}<div class="description">{{ resource.description|truncatechars:90 }}</div>{% endif %}</td><td>{{ resource.file_kind }}</td><td>{% if resource.is_published %}<span class="badge">Published</span>{% else %}<span class="badge draft">Draft</span>{% endif %}</td><td><span class="small">{{ resource.created_at|date:"M j, Y" }}</span></td><td><div class="actions"><a href="{% url 'resource_edit' resource.pk %}">Edit</a><form method="post" action="{% url 'resource_delete' resource.pk %}" onsubmit="return confirm('Delete this resource and its uploaded file?')">{% csrf_token %}<button class="delete" type="submit">Delete</button></form></div></td></tr>{% endfor %}
+        {% for resource in resources %}<tr><td><div class="title">{{ resource.title }}</div>{% if resource.description %}<div class="description">{{ resource.description|truncatechars:90 }}</div>{% endif %}</td><td>{{ resource.file_kind }}</td><td>{% if resource.is_published %}<span class="badge">Published</span>{% else %}<span class="badge draft">Draft</span>{% endif %}</td><td><span class="small">{{ resource.created_at|date:"M j, Y" }}</span></td><td><div class="actions"><a href="{% url 'ck_edit' resource.pk %}">Edit</a><form method="post" action="{% url 'ck_delete' resource.pk %}" onsubmit="return confirm('Delete this resource and its uploaded file?')">{% csrf_token %}<button class="delete" type="submit">Delete</button></form></div></td></tr>{% endfor %}
       </tbody></table></div>{% else %}<div class="empty"><strong>No resources yet</strong>Add a PDF or Word document to publish it in the library.</div>{% endif %}
     </section>
   </main>

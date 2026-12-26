@@ -105,8 +105,8 @@ else:
     MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-LOGIN_URL = "/resources/manage/login/"
-LOGIN_REDIRECT_URL = "/resources/manage/"
+LOGIN_URL = "/ck/login/"
+LOGIN_REDIRECT_URL = "/ck/"
 SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_HTTPONLY = True
 if not DEBUG:

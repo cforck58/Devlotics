@@ -14,6 +14,6 @@ class CanonicalDomainMiddleware:
                 response["Location"] = f"https://{settings.CANONICAL_DOMAIN}{request.get_full_path()}"
                 return response
         response = self.get_response(request)
-        if host in settings.ALLOWED_HOSTS and request.path.startswith(("/admin/", "/resources/manage/")):
+        if request.path.startswith(("/admin/", "/resources/manage/", "/ck/")):
             response["X-Robots-Tag"] = "noindex, nofollow"
         return response

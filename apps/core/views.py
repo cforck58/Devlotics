@@ -8,7 +8,7 @@ def home(request):
 
 def robots(request):
     return HttpResponse(
-        "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /resources/manage/\n"
+        "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /resources/manage/\nDisallow: /ck/\n"
         "Sitemap: https://www.devlotics.com/sitemap.xml\n",
         content_type="text/plain; charset=utf-8",
     )
